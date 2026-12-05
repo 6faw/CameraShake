@@ -1,2 +1,3 @@
 # CameraShake
-An Advanced CameraShake Module for Roblox from layered noise with base presets.
+An Advanced CameraShake Module for Roblox from layered noise with base presets. Every active shake is summed into one offset per frame and applied right after the default camera scripts (Enum.RenderPriority.Camera). The
+offset is taken off again at the start of the next frame's render step (RenderPriority.First), so render-step bindings from there up to Camera read a clean CFrame: the camera scripts don't build on the shake and drift, and the default movement controls don't steer by it. Bindings after Camera + 1, and code outside the render step (input events, Heartbeat, physics), see the shaken value. A binding that shares a priority with either step may run before or after it.
